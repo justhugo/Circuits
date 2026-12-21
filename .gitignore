@@ -1,0 +1,11 @@
+.build/
+.DS_Store
+Circuits.app/
+Circuits*.zip
+.swiftpm/
+Sample-projects.zip
+xcuserdata/
+
+# Keep local hardware design inputs out of source control at any depth.
+Electrical/
+Mechanical/

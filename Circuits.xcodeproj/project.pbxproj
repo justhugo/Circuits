@@ -1,0 +1,528 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+	000000000000000000000001 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Board.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000002 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Copper.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000003 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Drawing.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000004 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Export.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000005 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Orbit.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000006 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Packages.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000007 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Paper.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000008 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Project.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000009 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Reader.swift";
+		sourceTree = "<group>";
+	};
+	00000000000000000000000A = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Sheet.swift";
+		sourceTree = "<group>";
+	};
+	00000000000000000000000B = {
+		isa = PBXGroup;
+		name = Shared;
+		children = (000000000000000000000001, 000000000000000000000002, 000000000000000000000003, 000000000000000000000004, 000000000000000000000005, 000000000000000000000006, 000000000000000000000007, 000000000000000000000008, 000000000000000000000009, 00000000000000000000000A, );
+		sourceTree = "<group>";
+	};
+	00000000000000000000000C = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Circuits.swift";
+		sourceTree = "<group>";
+	};
+	00000000000000000000000D = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Inspector.swift";
+		sourceTree = "<group>";
+	};
+	00000000000000000000000E = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Sidebar.swift";
+		sourceTree = "<group>";
+	};
+	00000000000000000000000F = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Studio.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000010 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Surface.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000011 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "Sources/Circuits/Workspace.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000012 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "image.icns";
+		path = "Resources/Circuits.icns";
+		sourceTree = "<group>";
+	};
+	000000000000000000000013 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "text.xml";
+		path = "Resources/PrivacyInfo.xcprivacy";
+		sourceTree = "<group>";
+	};
+	000000000000000000000014 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "text.plist.xml";
+		path = "Resources/Info.plist";
+		sourceTree = "<group>";
+	};
+	000000000000000000000015 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "text.plist.entitlements";
+		path = "Resources/Circuits.entitlements";
+		sourceTree = "<group>";
+	};
+	000000000000000000000016 = {
+		isa = PBXGroup;
+		name = Mac;
+		children = (00000000000000000000000C, 00000000000000000000000D, 00000000000000000000000E, 00000000000000000000000F, 000000000000000000000010, 000000000000000000000011, 000000000000000000000012, 000000000000000000000013, 000000000000000000000014, 000000000000000000000015, );
+		sourceTree = "<group>";
+	};
+	000000000000000000000017 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "iPad/CircuitsPad.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000018 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "sourcecode.swift";
+		path = "iPad/TouchDrawing.swift";
+		sourceTree = "<group>";
+	};
+	000000000000000000000019 = {
+		isa = PBXFileReference;
+		lastKnownFileType = "folder.assetcatalog";
+		path = "iPad/Assets.xcassets";
+		sourceTree = "<group>";
+	};
+	00000000000000000000001A = {
+		isa = PBXFileReference;
+		lastKnownFileType = "text.xml";
+		path = "iPad/PrivacyInfo.xcprivacy";
+		sourceTree = "<group>";
+	};
+	00000000000000000000001B = {
+		isa = PBXFileReference;
+		lastKnownFileType = "text.plist.xml";
+		path = "iPad/Info.plist";
+		sourceTree = "<group>";
+	};
+	00000000000000000000001C = {
+		isa = PBXGroup;
+		name = iPad;
+		children = (000000000000000000000017, 000000000000000000000018, 000000000000000000000019, 00000000000000000000001A, 00000000000000000000001B, );
+		sourceTree = "<group>";
+	};
+	00000000000000000000001D = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000001;
+	};
+	00000000000000000000001E = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000002;
+	};
+	00000000000000000000001F = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000003;
+	};
+	000000000000000000000020 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000004;
+	};
+	000000000000000000000021 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000005;
+	};
+	000000000000000000000022 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000006;
+	};
+	000000000000000000000023 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000007;
+	};
+	000000000000000000000024 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000008;
+	};
+	000000000000000000000025 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000009;
+	};
+	000000000000000000000026 = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000000A;
+	};
+	000000000000000000000027 = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000000C;
+	};
+	000000000000000000000028 = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000000D;
+	};
+	000000000000000000000029 = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000000E;
+	};
+	00000000000000000000002A = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000000F;
+	};
+	00000000000000000000002B = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000010;
+	};
+	00000000000000000000002C = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000011;
+	};
+	00000000000000000000002D = {
+		isa = PBXSourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = (00000000000000000000001D, 00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000021, 000000000000000000000022, 000000000000000000000023, 000000000000000000000024, 000000000000000000000025, 000000000000000000000026, 000000000000000000000027, 000000000000000000000028, 000000000000000000000029, 00000000000000000000002A, 00000000000000000000002B, 00000000000000000000002C, );
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+	00000000000000000000002E = {
+		isa = PBXFrameworksBuildPhase;
+		buildActionMask = 2147483647;
+		files = ();
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+	00000000000000000000002F = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000012;
+	};
+	000000000000000000000030 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000013;
+	};
+	000000000000000000000031 = {
+		isa = PBXResourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = (00000000000000000000002F, 000000000000000000000030, );
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+	000000000000000000000032 = {
+		isa = PBXFileReference;
+		explicitFileType = "wrapper.application";
+		includeInIndex = 0;
+		path = "Circuits.app";
+		sourceTree = "BUILT_PRODUCTS_DIR";
+	};
+	000000000000000000000033 = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+		PRODUCT_NAME = Circuits;
+		PRODUCT_BUNDLE_IDENTIFIER = "app.circuits.viewer";
+		CODE_SIGN_STYLE = Automatic;
+		MARKETING_VERSION = "0.2";
+		CURRENT_PROJECT_VERSION = 2;
+		GENERATE_INFOPLIST_FILE = NO;
+		SDKROOT = macosx;
+		SUPPORTED_PLATFORMS = macosx;
+		INFOPLIST_FILE = "Resources/Info.plist";
+		MACOSX_DEPLOYMENT_TARGET = "15.0";
+		ENABLE_APP_SANDBOX = YES;
+		ENABLE_HARDENED_RUNTIME = YES;
+		SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SANDBOXED";
+		CODE_SIGN_ENTITLEMENTS = "Resources/Circuits.entitlements";
+		LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+	};
+		name = Debug;
+	};
+	000000000000000000000034 = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+		PRODUCT_NAME = Circuits;
+		PRODUCT_BUNDLE_IDENTIFIER = "app.circuits.viewer";
+		CODE_SIGN_STYLE = Automatic;
+		MARKETING_VERSION = "0.2";
+		CURRENT_PROJECT_VERSION = 2;
+		GENERATE_INFOPLIST_FILE = NO;
+		SDKROOT = macosx;
+		SUPPORTED_PLATFORMS = macosx;
+		INFOPLIST_FILE = "Resources/Info.plist";
+		MACOSX_DEPLOYMENT_TARGET = "15.0";
+		ENABLE_APP_SANDBOX = YES;
+		ENABLE_HARDENED_RUNTIME = YES;
+		SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SANDBOXED";
+		CODE_SIGN_ENTITLEMENTS = "Resources/Circuits.entitlements";
+		LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+	};
+		name = Release;
+	};
+	000000000000000000000035 = {
+		isa = XCConfigurationList;
+		buildConfigurations = (000000000000000000000033, 000000000000000000000034, );
+		defaultConfigurationIsVisible = 0;
+		defaultConfigurationName = Release;
+	};
+	000000000000000000000036 = {
+		isa = PBXNativeTarget;
+		buildConfigurationList = 000000000000000000000035;
+		buildPhases = (00000000000000000000002D, 00000000000000000000002E, 000000000000000000000031, );
+		buildRules = ();
+		dependencies = ();
+		name = "Circuits Mac";
+		productName = Circuits;
+		productReference = 000000000000000000000032;
+		productType = "com.apple.product-type.application";
+	};
+	000000000000000000000037 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000001;
+	};
+	000000000000000000000038 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000002;
+	};
+	000000000000000000000039 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000003;
+	};
+	00000000000000000000003A = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000004;
+	};
+	00000000000000000000003B = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000005;
+	};
+	00000000000000000000003C = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000006;
+	};
+	00000000000000000000003D = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000007;
+	};
+	00000000000000000000003E = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000008;
+	};
+	00000000000000000000003F = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000009;
+	};
+	000000000000000000000040 = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000000A;
+	};
+	000000000000000000000041 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000017;
+	};
+	000000000000000000000042 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000018;
+	};
+	000000000000000000000043 = {
+		isa = PBXSourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = (000000000000000000000037, 000000000000000000000038, 000000000000000000000039, 00000000000000000000003A, 00000000000000000000003B, 00000000000000000000003C, 00000000000000000000003D, 00000000000000000000003E, 00000000000000000000003F, 000000000000000000000040, 000000000000000000000041, 000000000000000000000042, );
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+	000000000000000000000044 = {
+		isa = PBXFrameworksBuildPhase;
+		buildActionMask = 2147483647;
+		files = ();
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+	000000000000000000000045 = {
+		isa = PBXBuildFile;
+		fileRef = 000000000000000000000019;
+	};
+	000000000000000000000046 = {
+		isa = PBXBuildFile;
+		fileRef = 00000000000000000000001A;
+	};
+	000000000000000000000047 = {
+		isa = PBXResourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = (000000000000000000000045, 000000000000000000000046, );
+		runOnlyForDeploymentPostprocessing = 0;
+	};
+	000000000000000000000048 = {
+		isa = PBXFileReference;
+		explicitFileType = "wrapper.application";
+		includeInIndex = 0;
+		path = "Circuits.app";
+		sourceTree = "BUILT_PRODUCTS_DIR";
+	};
+	000000000000000000000049 = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+		PRODUCT_NAME = Circuits;
+		PRODUCT_BUNDLE_IDENTIFIER = "app.circuits.viewer";
+		CODE_SIGN_STYLE = Automatic;
+		MARKETING_VERSION = "0.2";
+		CURRENT_PROJECT_VERSION = 2;
+		GENERATE_INFOPLIST_FILE = NO;
+		SDKROOT = iphoneos;
+		INFOPLIST_FILE = "iPad/Info.plist";
+		TARGETED_DEVICE_FAMILY = 2;
+		SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+		SUPPORTS_MACCATALYST = NO;
+		IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+		ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+		LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+	};
+		name = Debug;
+	};
+	00000000000000000000004A = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+		PRODUCT_NAME = Circuits;
+		PRODUCT_BUNDLE_IDENTIFIER = "app.circuits.viewer";
+		CODE_SIGN_STYLE = Automatic;
+		MARKETING_VERSION = "0.2";
+		CURRENT_PROJECT_VERSION = 2;
+		GENERATE_INFOPLIST_FILE = NO;
+		SDKROOT = iphoneos;
+		INFOPLIST_FILE = "iPad/Info.plist";
+		TARGETED_DEVICE_FAMILY = 2;
+		SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+		SUPPORTS_MACCATALYST = NO;
+		IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+		ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+		LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+	};
+		name = Release;
+	};
+	00000000000000000000004B = {
+		isa = XCConfigurationList;
+		buildConfigurations = (000000000000000000000049, 00000000000000000000004A, );
+		defaultConfigurationIsVisible = 0;
+		defaultConfigurationName = Release;
+	};
+	00000000000000000000004C = {
+		isa = PBXNativeTarget;
+		buildConfigurationList = 00000000000000000000004B;
+		buildPhases = (000000000000000000000043, 000000000000000000000044, 000000000000000000000047, );
+		buildRules = ();
+		dependencies = ();
+		name = "Circuits iPad";
+		productName = Circuits;
+		productReference = 000000000000000000000048;
+		productType = "com.apple.product-type.application";
+	};
+	00000000000000000000004D = {
+		isa = PBXGroup;
+		children = (000000000000000000000032, 000000000000000000000048, );
+		name = Products;
+		sourceTree = "<group>";
+	};
+	00000000000000000000004E = {
+		isa = PBXGroup;
+		children = (00000000000000000000000B, 000000000000000000000016, 00000000000000000000001C, 00000000000000000000004D, );
+		sourceTree = "<group>";
+	};
+	00000000000000000000004F = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+		SWIFT_VERSION = "5.0";
+		CLANG_ENABLE_MODULES = YES;
+		SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+		DEBUG_INFORMATION_FORMAT = dwarf;
+		ONLY_ACTIVE_ARCH = YES;
+		SWIFT_COMPILATION_MODE = singlefile;
+	};
+		name = Debug;
+	};
+	000000000000000000000050 = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+		SWIFT_VERSION = "5.0";
+		CLANG_ENABLE_MODULES = YES;
+		SWIFT_OPTIMIZATION_LEVEL = "-O";
+		DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+		ONLY_ACTIVE_ARCH = NO;
+		SWIFT_COMPILATION_MODE = wholemodule;
+	};
+		name = Release;
+	};
+	000000000000000000000051 = {
+		isa = XCConfigurationList;
+		buildConfigurations = (00000000000000000000004F, 000000000000000000000050, );
+		defaultConfigurationIsVisible = 0;
+		defaultConfigurationName = Release;
+	};
+	000000000000000000000052 = {
+		isa = PBXProject;
+		attributes = {
+		BuildIndependentTargetsInParallel = YES;
+	};
+		buildConfigurationList = 000000000000000000000051;
+		compatibilityVersion = "Xcode 14.0";
+		developmentRegion = en;
+		hasScannedForEncodings = 0;
+		knownRegions = (en, Base, );
+		mainGroup = 00000000000000000000004E;
+		productRefGroup = 00000000000000000000004D;
+		projectDirPath = "";
+		projectRoot = "";
+		targets = (000000000000000000000036, 00000000000000000000004C, );
+	};
+	};
+	rootObject = 000000000000000000000052;
+}
