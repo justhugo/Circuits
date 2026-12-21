@@ -1,5 +1,6 @@
 import CoreGraphics
 import Foundation
+import SwiftUI
 import simd
 
 // Orthographic object rotation. Screen x points right, y down, z toward the eye.
@@ -88,18 +89,25 @@ struct Projection {
     var pose: Pose
     let layers: [String]
     let scale: CGFloat
-    let step: CGFloat
+    let span: CGFloat
+    private let depths: [CGFloat]
     let xAxis, yAxis, normal: SIMD3<Double>
     let offset: CGFloat
     var center: CGPoint { viewport.center + pose.pan }
     var edgeOn: Bool { abs(normal.z) < 0.00008 }
-    init(_ rect: CGRect, in frame: CGRect, _ pose: Pose, layers: [String] = [], front: CGFloat = 0, back: CGFloat = 0) {
+    init(
+        _ rect: CGRect, in frame: CGRect, _ pose: Pose, layers: [String] = [], thickness: CGFloat = 0.8,
+        fractions: [CGFloat] = [], extent: CGFloat? = nil, front: CGFloat = 0, back: CGFloat = 0
+    ) {
         box = rect
         viewport = frame
         self.pose = pose
         self.layers = layers
         let count = CGFloat(max(0, layers.count - 1))
-        step = max(rect.width, rect.height) * pose.gap / max(count, 1)
+        span =
+            count > 0 && pose.angled
+            ? (extent ?? (max(0.001, thickness) + max(rect.width, rect.height) * max(0, pose.gap))) : 0
+        depths = fractions.count == layers.count ? fractions : layers.indices.map { CGFloat($0) / max(count, 1) }
         offset = (front - back) / 2
         xAxis = pose.rotation.act([1, 0, 0])
         yAxis = pose.rotation.act([0, 1, 0])
@@ -107,7 +115,7 @@ struct Projection {
         let basis = pose.fitRotation ?? pose.rotation
         let u = simd_abs(basis.act([1, 0, 0])) * Double(rect.width)
         let v = simd_abs(basis.act([0, 1, 0])) * Double(rect.height)
-        let w = simd_abs(basis.act([0, 0, 1])) * Double(step * count + front + back)
+        let w = simd_abs(basis.act([0, 0, 1])) * Double(span + front + back)
         let size = u + v + w
         let padding: CGFloat = layers.isEmpty ? 0.94 : 0.90
         scale = max(
@@ -117,7 +125,7 @@ struct Projection {
     }
     func z(_ name: String) -> CGFloat {
         guard let i = layers.firstIndex(of: name) else { return 0 }
-        return (CGFloat(layers.count - 1) * 0.5 - CGFloat(i)) * step
+        return (0.5 - depths[i]) * span
     }
     func transform(_ z: CGFloat = 0) -> CGAffineTransform {
         let t = CGAffineTransform(
@@ -136,7 +144,7 @@ struct Projection {
         var result = pose
         var size = rect.applying(transform())
         if includeStack {
-            let spread = step * CGFloat(max(0, layers.count - 1)) * scale
+            let spread = span * scale
             size.size.width += spread * abs(CGFloat(normal.x))
             size.size.height += spread * abs(CGFloat(normal.y))
         }
@@ -147,4 +155,83 @@ struct Projection {
         return result
     }
     var frontFirst: [String] { pose.flipped ? layers.reversed() : layers }
+}
+
+private typealias StackState<T> = SwiftUI.State<T>
+
+/// Stack separation is added to the manufactured thickness, never subtracted.
+struct StackControl: View {
+    let board: Board
+    @Binding var extra: CGFloat
+    @Binding var thickness: CGFloat?
+    @StackState private var editing = false
+    @StackState private var draft = ""
+    private var span: CGFloat { board.depth(override: thickness, extra: extra) }
+    private var minimum: CGFloat { thickness ?? board.physicalThickness }
+    private var custom: CGFloat? {
+        let s = draft.trimmed.replacingOccurrences(of: ",", with: ".")
+        guard let value = Double(s), value.isFinite, value >= 0.001, value <= 100 else { return nil }
+        return CGFloat(value)
+    }
+    var body: some View {
+        HStack(spacing: 8) {
+            Button {
+                extra = 0
+            } label: {
+                Image(systemName: "square.3.layers.3d.down.left")
+                    .frame(minWidth: 20, minHeight: 26)
+            }.buttonStyle(.plain).accessibilityLabel("Actual board thickness")
+                .help("Close layers to \(minimum.nice) mm")
+            Slider(value: $extra, in: 0...1.4)
+                .frame(minWidth: 52, idealWidth: 130, maxWidth: 166)
+                .accessibilityLabel("Layer spacing")
+                .accessibilityValue("\(span.nice) millimetres total, \(minimum.nice) millimetres at minimum")
+                .help("Separate copper layers")
+            Button {
+                draft = minimum.nice
+                editing = true
+            } label: {
+                HStack(spacing: 4) {
+                    Text("\(span.nice) mm").monospacedDigit().fixedSize()
+                    Image(systemName: "chevron.down").font(.caption2)
+                }.frame(minHeight: 26)
+            }.buttonStyle(.plain)
+                .help("Stack height and board thickness")
+                .accessibilityLabel("Stack height, \(span.nice) millimetres. Set thickness.")
+                .popover(isPresented: $editing) {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text("Board thickness").font(.headline)
+                        Text("\(board.thicknessSource) · \(board.physicalThickness.nice) mm").foregroundStyle(
+                            .secondary)
+                        HStack {
+                            TextField("Thickness", text: $draft)
+                                .textFieldStyle(.roundedBorder)
+                                .onSubmit { apply() }
+                            Text("mm")
+                        }
+                        Text(
+                            custom == nil
+                                ? "Enter a value from 0.001 to 100 mm."
+                                : "Sets the minimum for this view only. The KiCad file stays unchanged."
+                        )
+                        .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                        HStack {
+                            Button("Reset") {
+                                thickness = nil
+                                extra = 0
+                                editing = false
+                            }
+                            Spacer()
+                            Button("Apply") { apply() }.buttonStyle(.borderedProminent).disabled(custom == nil)
+                        }
+                    }.padding(18).frame(width: 266).presentationCompactAdaptation(.popover)
+                }
+        }
+    }
+    private func apply() {
+        guard let custom else { return }
+        thickness = custom
+        extra = 0
+        editing = false
+    }
 }

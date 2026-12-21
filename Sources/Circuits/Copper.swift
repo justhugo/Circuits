@@ -10,7 +10,7 @@ struct BoardDrawing {
     let options: ViewOptions
     var visible: [String] { camera.frontFirst.filter { !options.hidden.contains($0) } }
     var px: CGFloat { 1 / camera.scale }
-    var exploded: Bool { camera.step > 0.001 }
+    var exploded: Bool { camera.span > 0 && camera.pose.gap > 0.0001 }
     var focused: Bool { options.selection != nil || !options.sheetsParts.isEmpty }
     var highlight: CGColor { ink(0xFFE286) }
     func selected(_ name: String) -> Bool { options.part == name || options.sheetsParts.contains(name) }
@@ -90,6 +90,28 @@ struct BoardDrawing {
             let foremost = l == visible.first
             let color = layerInk(l)
             let factor: CGFloat = exploded || foremost ? 1 : 0.58
+            // A continuous edge at the physical limit gives the closed board
+            // its real silhouette, including while looking straight along it.
+            if camera.span > 0 && camera.pose.gap < 0.05, let prev = previous {
+                let lower = camera.transform(camera.z(prev))
+                let alpha = max(0, min(1, 1 - camera.pose.gap / 0.05))
+                for edge in board.edges where edge.count > 1 {
+                    c.saveGState()
+                    c.setAlpha(alpha)
+                    for i in edge.indices {
+                        let a = edge[i]
+                        let b = edge[(i + 1) % edge.count]
+                        let d = b - a
+                        guard d.length > 0 else { continue }
+                        let shade = abs(
+                            (Double(d.y) * camera.xAxis.z - Double(d.x) * camera.yAxis.z) / Double(d.length))
+                        c.fillPoly(
+                            [a.applying(lower), b.applying(lower), b.applying(xf), a.applying(xf)],
+                            ink(shade > 0.58 ? 0x215256 : 0x123438))
+                    }
+                    c.restoreGState()
+                }
+            }
             if exploded, options.holes, let prev = previous {
                 let lower = camera.transform(camera.z(prev))
                 for via in connectors

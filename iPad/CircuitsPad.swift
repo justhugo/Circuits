@@ -238,6 +238,9 @@ private struct PadWorkspace: View {
             Text(s.error ?? "")
         }
         .alert("Privacy", isPresented: $privacy) {
+            Button("Privacy Policy") {
+                UIApplication.shared.open(URL(string: "https://github.com/justhugo/Circuits/blob/main/PRIVACY.md")!)
+            }
             Button("Done") {}
         } message: {
             Text(
@@ -351,11 +354,9 @@ private struct PadWorkspace: View {
             } else {
                 canvas(s.panel == .board)
             }
-            if s.panel != .schematic && s.boardPose.angled {
-                HStack {
-                    Text("Spacing")
-                    Slider(value: $s.boardPose.gap, in: 0...1.4).accessibilityLabel("Layer spacing")
-                }.padding(.horizontal).padding(.top, 6)
+            if s.panel != .schematic && s.boardPose.angled, let board = s.board, board.layers.count > 1 {
+                StackControl(board: board, extra: $s.boardPose.gap, thickness: $s.view.thicknessOverride)
+                    .id(board.url).padding(.horizontal).padding(.top, 6).frame(minHeight: 44)
             }
             HStack {
                 Text(s.summary).font(.callout).lineLimit(2)

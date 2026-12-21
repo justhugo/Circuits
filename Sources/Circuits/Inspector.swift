@@ -54,7 +54,10 @@ struct InspectorColumn: View {
                         }
                         SectionTitle("Board") { EmptyView() }
                         row("Size", "\(board.bounds.width.nice) × \(board.bounds.height.nice) mm")
-                        if board.thickness > 0 { row("Thickness", "\(board.thickness.nice) mm") }
+                        row(
+                            "Thickness",
+                            "\((s.options.thicknessOverride ?? board.physicalThickness).nice) mm · \(s.options.thicknessOverride == nil ? board.thicknessSource : "Custom")"
+                        )
                         if !board.revision.isEmpty { row("Revision", board.revision) }
                         row("Components", "\(board.parts.count)")
                         row("Nets", "\(board.nets.count)")

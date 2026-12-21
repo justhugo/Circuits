@@ -36,6 +36,35 @@ func standardsTests() throws {
     junction.connect(to: nil)
     precondition(junction.nets.count == 1)
     let frame = CGRect(x: 0, y: 0, width: 768, height: 600)
+    precondition(b.physicalThickness == 0.8 && b.thicknessSource == "Default")
+    let stack = """
+        (kicad_pcb (layers (0 "F.Cu" signal) (2 "In1.Cu" signal) (4 "In2.Cu" signal) (31 "B.Cu" signal))
+            (setup (stackup (layer "F.Cu" (thickness 0.02)) (layer "dielectric 1" (thickness 0.10))
+            (layer "In1.Cu" (thickness 0.02)) (layer "dielectric 2" (thickness 0.22) (thickness 0.30))
+            (layer "In2.Cu" (thickness 0.02)) (layer "dielectric 3" (thickness 0.10)) (layer "B.Cu" (thickness 0.02))))
+            (gr_rect (start 0 0) (end 20 15) (layer "Edge.Cuts")))
+        """
+    let stackBoard = try Board(url, Form.parse(Data(stack.utf8)))
+    precondition(abs(stackBoard.physicalThickness - 0.8) < 0.000001)
+    let declared = stack.replacingOccurrences(of: "(kicad_pcb ", with: "(kicad_pcb (general (thickness 1.2)) ")
+    let declaredBoard = try Board(url, Form.parse(Data(declared.utf8)))
+    precondition(declaredBoard.physicalThickness == 1.2 && declaredBoard.thicknessSource == "KiCad")
+    let incomplete = stack.replacingOccurrences(
+        of: #"(layer "dielectric 2" (thickness 0.22) (thickness 0.30))"#, with: "")
+    let partial = try Board(url, Form.parse(Data(incomplete.utf8)))
+    precondition(partial.physicalThickness == 0.8 && partial.layerDepths.isEmpty && partial.stackThickness == nil)
+    var closed = ArtworkView(board: stackBoard, pose: Pose(tilt: 1), options: ViewOptions(), frame: frame)
+    precondition(abs(closed.projection.z("In1.Cu") - 0.27) < 0.000001)
+    precondition(abs(closed.projection.z("B.Cu") + 0.4) < 0.000001)
+    closed.options.thicknessOverride = 1.6
+    precondition(abs(closed.projection.span - 1.6) < 0.000001)
+    closed.pose.gap = 0.1
+    precondition(abs(closed.projection.span - 3.6) < 0.000001)
+    closed.pose.gap = -1
+    precondition(closed.projection.span == 1.6)
+    closed.options.thicknessOverride = nil
+    precondition(abs(closed.projection.span - 0.8) < 0.000001)
+    print("Verified physical stack, nonuniform dielectrics, minimum, override, reset and fallback.")
     var pose = Pose(yaw: 0.43, tilt: 0.7, gap: 0.29, flipped: true)
     let view = ArtworkView(board: b, pose: pose, options: ViewOptions(), frame: frame)
     let point = b.pads[0].p.applying(view.projection.transform(view.projection.z("B.Cu")))

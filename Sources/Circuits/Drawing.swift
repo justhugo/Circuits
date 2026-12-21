@@ -124,6 +124,7 @@ extension CGContext {
 }
 
 struct ViewOptions: Equatable {
+    var thicknessOverride: CGFloat?
     var hidden = Set<String>()
     var bodies = false
     var labels = true

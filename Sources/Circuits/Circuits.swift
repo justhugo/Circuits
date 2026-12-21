@@ -85,6 +85,9 @@ struct ViewerCommands: Commands {
             Button("Toggle Inspector") { s?.showInspector.toggle() }.disabled(s?.project == nil).keyboardShortcut("i")
         }
         CommandGroup(replacing: .help) {
+            Link(
+                "Privacy Policy", destination: URL(string: "https://github.com/justhugo/Circuits/blob/main/PRIVACY.md")!
+            )
             Button("Circuits Help") { s?.help = true }.keyboardShortcut("?", modifiers: .command)
         }
     }

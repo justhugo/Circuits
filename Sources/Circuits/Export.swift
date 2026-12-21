@@ -57,7 +57,8 @@ struct ArtworkView {
         let box = board.map { options.bodies ? $0.assemblyBounds : $0.bounds }
         return Projection(
             box ?? sheet?.bounds ?? .zero, in: frame.insetBy(dx: board == nil ? 10 : 18, dy: margin), pose,
-            layers: board?.layers ?? [],
+            layers: board?.layers ?? [], fractions: board?.layerDepths ?? [],
+            extent: board?.depth(override: options.thicknessOverride, extra: pose.gap),
             front: options.bodies ? board?.frontHeight ?? 0 : 0,
             back: options.bodies ? board?.backHeight ?? 0 : 0)
     }

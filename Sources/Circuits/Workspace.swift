@@ -215,15 +215,13 @@ struct Pane: View {
                     }
                 }
                 Spacer(minLength: 0)
-                if pcb && lens.pose.angled {
-                    HStack(spacing: 9) {
-                        Image(systemName: "square.3.layers.3d.down.left").accessibilityHidden(true)
-                        Slider(value: Binding(get: { lens.pose.gap }, set: { lens.space($0) }), in: 0...1.4)
-                            .controlSize(.small).frame(idealWidth: 144, maxWidth: 166)
-                            .tint(Color.mintTrace).help("Separate copper layers").accessibilityLabel("Layer spacing")
-                            .accessibilityValue("\(Int(lens.pose.gap / 1.4 * 100)) percent")
-                        Image(systemName: "square.3.layers.3d").accessibilityHidden(true)
-                    }.font(.system(size: 13)).padding(.horizontal, 14).frame(height: 34).instrument()
+                if pcb && lens.pose.angled, let board = s.board, board.layers.count > 1 {
+                    StackControl(
+                        board: board, extra: Binding(get: { lens.pose.gap }, set: { lens.space($0) }),
+                        thickness: $s.options.thicknessOverride
+                    )
+                    .id(board.url).controlSize(.small).tint(Color.mintTrace)
+                    .font(.system(size: 12)).padding(.horizontal, 12).frame(height: 34).instrument()
                 }
                 HStack(spacing: 0) {
                     key("minus", "Zoom out") { lens.zoom(1 / 1.3) }
@@ -347,9 +345,12 @@ struct Guide: View {
             }
             Divider()
             Text(
-                "Component shapes are approximate. Select a part to see its height source. Stack spacing is illustrative. Highlighting shows connectivity, without implying current direction or timing."
+                "Component shapes are approximate. Select a part to see its height source. Click the height beside the slider to set the minimum. Highlighting shows connectivity, without implying current direction or timing."
             ).font(.callout).foregroundStyle(.secondary)
             DisclosureGroup("Privacy") {
+                Link(
+                    "Privacy policy",
+                    destination: URL(string: "https://github.com/justhugo/Circuits/blob/main/PRIVACY.md")!)
                 Text(
                     "Circuits processes files on this device. It sends no project data or analytics. Recent items are saved locally. Use File → Open Recent → Clear Menu to remove them. Exported files go where you choose. Datasheet links open in your browser."
                 ).font(.callout).foregroundStyle(.secondary)

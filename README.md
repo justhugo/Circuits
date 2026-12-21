@@ -1,6 +1,10 @@
-# Circuits 0.2
+# Circuits 0.3
+
+**See through your board.** Follow a signal from the schematic to the copper, layer by layer.
 
 A read-only macOS viewer for KiCad boards and schematics. This build runs on Apple silicon with macOS 15 or later. It works locally with no KiCad installation, external libraries or network services. The Datasheet link opens the URL supplied by a component in your browser.
+
+The bundle identifier changed to net.artifiction.circuits for both targets. Reopen project folders to grant access in this build.
 
 The Xcode project also includes a native iPad pilot. See **App-Store.md** for build status, platform differences, testing instructions and the release checklist.
 
@@ -21,7 +25,7 @@ Use **Board**, **Schematic** and **Both** to switch views. In Both, choose a chi
 | Select a net | Click a track, wire or via, or Option-click a pad |
 | Clear | Press Escape or click blank space |
 | Switch views | ⌘1 for Board, ⌘2 for Schematic, ⌘4 for Both |
-| Explore the stack | ⌘3, drag to turn through any angle, drag around the rim to roll, Space-drag or Shift-drag to pan, Option-arrow keys to turn by 10°, slider for spacing |
+| Explore the stack | ⌘3, drag to turn through any angle, drag around the rim to roll, Space-drag or Shift-drag to pan, Option-arrow keys to turn by 10°, slider for spacing. Click the layer icon to close the stack or the millimetre reading to override thickness |
 | Inspect one layer | Click its name. Click again to see all. The eye toggles a layer |
 | Cycle layers or sheets | Left and right brackets |
 | Return to either face | Top or Bottom above the board |
@@ -36,7 +40,7 @@ Zoom is relative to the fitted drawing. The scale bar applies to the board plane
 ## Scope of this build
 
 - Circuits parses modern KiCad S-expressions directly. It reads numbered and named PCB nets, copper routes and arcs, pad geometry, vias, stored zone polygons, board outlines, common silkscreen graphics and embedded schematic symbols. Legacy .brd and .sch files, Gerbers and archives are outside this importer.
-- Package bodies follow fabrication outlines or pad extents. The inspector reports the height source. Explicit footprint height fields take precedence. A selected project directory can supply BOM.csv with a Ref or Reference column and Package study or Dimensions (mm) in width × depth × height form. X and Y must agree with the footprint. Remaining heights, materials and lead details are estimates. Bottom components extend out from the back copper. The app does not load STEP or VRML models. Exploded layer spacing is for inspection. The inspector reports file-supplied thicknesses where available.
+- Package bodies follow fabrication outlines or pad extents. The inspector reports the height source. Explicit footprint height fields take precedence. A selected project directory can supply BOM.csv with a Ref or Reference column and Package study or Dimensions (mm) in width × depth × height form. X and Y must agree with the footprint. Remaining heights, materials and lead details are estimates. Bottom components extend out from the back copper. The app does not load STEP or VRML models. The minimum stack height follows the board’s declared thickness, then a complete physical stackup, then 0.8 mm. Where available, the stackup sets relative inner copper positions. Extra spacing stretches those positions for inspection. The thickness override is local to the current board view. Reset returns to the automatic value.
 - The board retains saved zone fills. Dashed outlines indicate zones without saved fills. Some custom pads use their bounding shapes. Not all KiCad drawing primitives, text effects, pad stacks, image elements or non-copper layers are rendered.
 - Connections come from PCB pad nets, schematic pin numbers, wires, junctions and labels. Trace length sums planar segments and sampled arcs. It excludes via depth. A highlight indicates connectivity, with no electrical simulation or inference of current direction. Unnamed wires without a matching board, buses, repeated sheet instances and complex local naming may have incomplete links.
 - Circuits is intended for visual review. Confirm manufacturing geometry, clearances, net assignments and electrical behavior in the original design tools before fabrication.
@@ -68,3 +72,9 @@ Run ./build.sh first. To update both Xcode resources, run the following commands
 .build/mark .build/Circuits.iconset iPad/Assets.xcassets/AppIcon.appiconset/Icon.png
 cp .build/Circuits.icns Resources/Circuits.icns
 ~~~
+
+## License and support
+
+The original Circuits software is available under the [MIT License](LICENSE), including for commercial forks. The KiCad examples retain their own licenses and credits in [Sample projects](Sample%20projects/README.md). Select your own team and a unique bundle ID for a separately signed copy.
+
+[Privacy policy](PRIVACY.md) · [Email support](mailto:circuits@artifiction.net)

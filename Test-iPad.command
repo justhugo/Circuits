@@ -36,7 +36,7 @@ else
     open -a Simulator --args -CurrentDeviceUDID "$udid"
 fi
 xcrun simctl install "$udid" "$app"
-bundle="app.circuits.viewer"
+bundle="net.artifiction.circuits"
 container="$(xcrun simctl get_app_container "$udid" "$bundle" data)"
 dest="$container/Documents/Sample projects"
 for samples in "$PWD/Sample projects" "$PWD/../Sample projects"; do

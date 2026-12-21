@@ -75,6 +75,14 @@ struct Board {
     var title = "", revision = ""
     var layers = [String]()
     var thickness: CGFloat = 0
+    var stackThickness: CGFloat?
+    var layerDepths: [CGFloat] = []
+    var physicalThickness: CGFloat { thickness > 0 ? thickness : (stackThickness ?? 0.8) }
+    var thicknessSource: String { thickness > 0 ? "KiCad" : (stackThickness != nil ? "Layer stack" : "Default") }
+    func depth(override: CGFloat?, extra: CGFloat) -> CGFloat {
+        let t = override.flatMap { $0.isFinite && $0 > 0 ? $0 : nil } ?? physicalThickness
+        return t + max(0, extra) * max(bounds.width, bounds.height)
+    }
     var copper = [String: CGFloat]()
     var tracks = [Route]()
     var parts = [Part]()
@@ -106,8 +114,40 @@ struct Board {
             layers.append(k.v())
         }
         if layers.isEmpty { layers = ["F.Cu", "B.Cu"] }
-        for k in root.one("setup")?.one("stackup")?.all("layer") ?? [] {
-            copper[k.v()] = k.number("thickness")
+        let stack = root.one("setup")?.one("stackup")?.all("layer") ?? []
+        // The viewer represents the outer faces as the board surfaces. Locate
+        // inner copper by its centreline. Skip legends and paste layers.
+        var z: CGFloat = 0
+        var centers = [CGFloat]()
+        var stackNames = [String]()
+        var valid = true
+        var dielectricAfter = Set<Int>()
+        for k in stack {
+            let id = k.v()
+            let metal = layers.contains(id)
+            let substrate =
+                id.lowercased().hasPrefix("dielectric") || ["core", "prepreg"].contains(k.s("type").lowercased())
+            guard metal || substrate || id.hasSuffix(".Mask") else { continue }
+            let sheets = k.all("thickness").map { $0.n() }
+            let t = sheets.reduce(0, +)
+            if metal || substrate {
+                if sheets.isEmpty || sheets.contains(where: { $0 <= 0 }) { valid = false }
+            }
+            if substrate && t > 0 { dielectricAfter.insert(centers.count) }
+            if metal {
+                if t > 0 { copper[id] = t }
+                centers.append(z + t / 2)
+                stackNames.append(id)
+            }
+            z += max(0, t)
+        }
+        if valid && stackNames == layers && z > 0 && centers.count >= 2
+            && (1..<centers.count).allSatisfy(dielectricAfter.contains)
+        {
+            stackThickness = z
+            layerDepths = centers.map { $0 / z }
+            layerDepths[0] = 0
+            layerDepths[layerDepths.count - 1] = 1
         }
         var ids = ["0": ""]
         for k in root.all("net") where k.values.count > 1 { ids[k.v()] = k.v(1) }
